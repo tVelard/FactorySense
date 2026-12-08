@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-28T18:00:00+02:00",
+  "title": "Design System: FactorySense — diaporama de soutenance",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Outremer", "canonical": "#1f36c7", "tonalRamp": ["#0b1447", "#121f6e", "#182a96", "#1f36c7", "#4a5ed6", "#7a8ae2", "#aeb8ee", "#e1e5f9"] },
+      "ink": { "role": "neutral", "displayName": "Encre", "canonical": "#111111", "tonalRamp": ["#111111", "#2b2b2b", "#4a4a4a", "#6b6b6b", "#8f8f8f", "#b4b4b4", "#d6d6d6", "#f2f2f2"] },
+      "paper": { "role": "neutral", "displayName": "Papier", "canonical": "#ffffff" },
+      "desk": { "role": "neutral", "displayName": "Bureau (écran seulement)", "canonical": "#e9e9e9" }
+    },
+    "typographyMeta": {
+      "numeral": { "displayName": "Numéro", "purpose": "Numéro de diapositive imposé par la consigne (00–04), en outremer." },
+      "title": { "displayName": "Titre de diapo", "purpose": "Aligné sur la ligne de base du numéro, colonnes 3–12." },
+      "lead": { "displayName": "Chapeau", "purpose": "La thèse d'une diapositive ou sa conclusion sous un tableau." },
+      "code": { "displayName": "Identifiant", "purpose": "Commandes, fichiers, mots-clés techniques réels uniquement." }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      { "name": "slide", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "En-tête de diapositive",
+      "kind": "custom",
+      "description": "Numéro outremer 96 px et titre 44 px sur la même ligne de base, filet de 4 px dessous.",
+      "html": "<header class=\"ds-head\"><span class=\"ds-num\">03</span><h2 class=\"ds-title\">Architecture proposée</h2></header>",
+      "css": ".ds-head { display: grid; grid-template-columns: 2fr 10fr; column-gap: 24px; align-items: last baseline; padding-bottom: 18px; border-bottom: 4px solid #111111; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; } .ds-num { font-weight: 800; font-size: 96px; line-height: 0.78; letter-spacing: -0.04em; color: #1f36c7; } .ds-title { margin: 0; font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -0.025em; color: #111111; }"
+    },
+    {
+      "name": "Tableau à filets",
+      "kind": "custom",
+      "description": "Filets horizontaux uniquement, première colonne en 600, en-tête 15 px / 800.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Menace</th><th class=\"ds-accent\">Dans le prototype</th></tr></thead><tbody><tr><td>Usurpation de capteur</td><td>Clé API sur l'ingestion</td></tr><tr><td>Panne d'un service</td><td>Redémarrage automatique</td></tr></tbody></table>",
+      "css": ".ds-table { border-collapse: collapse; width: 100%; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.3; color: #111111; font-feature-settings: 'tnum' 1; } .ds-table th { text-align: left; font-weight: 800; font-size: 15px; padding: 0 14px 8px 0; border-bottom: 1px solid #111111; } .ds-table td { padding: 7px 14px 7px 0; border-bottom: 1px solid #d6d6d6; vertical-align: top; } .ds-table tr:last-child td { border-bottom: 1px solid #111111; } .ds-table td:first-child { font-weight: 600; } .ds-accent { color: #1f36c7; }"
+    },
+    {
+      "name": "Titre de colonne",
+      "kind": "custom",
+      "description": "19 px / 800 souligné d'un filet 1 px ; variante outremer pour la colonne évaluée.",
+      "html": "<h3 class=\"ds-h3\">Services à développer</h3><h3 class=\"ds-h3 ds-h3--accent\">Données à stocker et sécuriser</h3>",
+      "css": ".ds-h3 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid #111111; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 800; font-size: 19px; line-height: 1.2; color: #111111; } .ds-h3--accent { color: #1f36c7; border-color: #1f36c7; }"
+    },
+    {
+      "name": "Composant de schéma",
+      "kind": "custom",
+      "description": "Service sans état répliqué (contours empilés) et service avec état (aplat outremer).",
+      "html": "<svg class=\"ds-diag\" viewBox=\"0 0 340 70\" role=\"img\" aria-label=\"Exemple\"><rect x=\"12\" y=\"2\" width=\"150\" height=\"58\" fill=\"#fff\" stroke=\"#111\"/><rect x=\"8\" y=\"6\" width=\"150\" height=\"58\" fill=\"#fff\" stroke=\"#111\"/><rect x=\"4\" y=\"10\" width=\"150\" height=\"58\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"16\" y=\"36\" font-weight=\"800\" font-size=\"18\">backend ×N</text><rect x=\"186\" y=\"10\" width=\"146\" height=\"58\" fill=\"#1f36c7\"/><text x=\"198\" y=\"36\" font-weight=\"800\" font-size=\"18\" fill=\"#fff\">PostgreSQL</text></svg>",
+      "css": ".ds-diag { width: 340px; height: auto; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "L'affiche suisse de soutenance",
+    "overview": "Une grille de 12 colonnes, du blanc pur, de l'encre noire et un seul outremer réservé à ce que le jury évalue. Aucune boîte ni ombre : on groupe par l'espace et les filets. Tout est dimensionné sur une maquette 1280 × 720 et exporté en PDF à l'identique.",
+    "keyCharacteristics": ["Numéros de diapositive 96 px en outremer", "Filets 1 px et 4 px, jamais de bordure verticale", "Archivo à chiffres tabulaires, JetBrains Mono pour les identifiants", "Schémas : contours empilés = répliqué, aplat = avec état"],
+    "rules": [
+      { "name": "Une seule encre de couleur", "body": "L'outremer est la seule couleur ; la gravité passe par les mots et la graisse.", "section": "colors" },
+      { "name": "L'accent se mérite", "body": "Au plus un titre de colonne en outremer par diapositive, en plus du numéro.", "section": "colors" },
+      { "name": "Rien sous 15 px", "body": "Le contenu projeté ne descend pas sous 15 px, hors pied de page.", "section": "typography" }
+    ],
+    "dos": ["Marquer « cible, hors prototype » ce qui relève de la production", "Raccourcir le texte plutôt que réduire la taille"],
+    "donts": ["Cartes, icônes, dégradés ou seconde couleur", "Chasse fixe décorative", "Chiffres inventés"]
+  }
+}
