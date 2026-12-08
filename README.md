@@ -136,4 +136,3 @@ Revenir à une seule réplique : `docker compose up -d --scale backend=1 --scale
 | `load-balancer/` | Configuration nginx du load balancer |
 | `alerts-db/` | Schéma PostgreSQL des alertes, appliqué au premier démarrage |
 | `presentation/` | Slides de soutenance |
-| `docs/` | [Consigne du projet](docs/consigne.md) |

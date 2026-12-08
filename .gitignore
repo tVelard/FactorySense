@@ -7,3 +7,4 @@ node_modules/
 .venv/
 ~$*
 .DS_Store
+docs/consigne.md
